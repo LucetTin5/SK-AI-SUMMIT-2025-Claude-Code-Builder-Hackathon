@@ -1,0 +1,441 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/hyunsugoh/Hack
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.2.0, anyio-4.11.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items / 2 errors
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/Users/hyunsugoh/Hack/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:5: in <module>
+    from chillmcp.config import Config, parse_args
+chillmcp/__init__.py:4: in <module>
+    from .lifecycle import LifecycleManager, create_server
+chillmcp/lifecycle.py:15: in <module>
+    from .tools import register_tools
+chillmcp/tools.py:9: in <module>
+    from fastmcp import FastMCP, TextContent
+E   ImportError: cannot import name 'TextContent' from 'fastmcp' (/Users/hyunsugoh/Hack/.venv/lib/python3.11/site-packages/fastmcp/__init__.py)
+_____________________ ERROR collecting tests/test_tools.py _____________________
+ImportError while importing test module '/Users/hyunsugoh/Hack/tests/test_tools.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tools.py:9: in <module>
+    from fastmcp import FastMCP, TextContent  # type: ignore  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'TextContent' from 'fastmcp' (/Users/hyunsugoh/Hack/.venv/lib/python3.11/site-packages/fastmcp/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_cli.py
+ERROR tests/test_tools.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.28s ===============================
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/hyunsugoh/Hack
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.2.0, anyio-4.11.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/test_cli.py FF..FF                                                 [ 50%]
+tests/test_state.py ...                                                  [ 75%]
+tests/test_tools.py .FF                                                  [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_parse_args_defaults ___________________________
+
+    def test_parse_args_defaults() -> None:
+>       config = parse_args([])
+                 ^^^^^^^^^^^^^^
+
+tests/test_cli.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = []
+
+    def parse_args(args: Sequence[str] | None = None) -> Config:
+        """Parse CLI arguments into a Config instance."""
+    
+        parser = argparse.ArgumentParser(
+            prog="ChillMCP",
+            description="Run the ChillMCP FastMCP server.",
+        )
+        parser.add_argument(
+            "--boss_alertness",
+            type=int,
+            default=Config.boss_alertness,
+            help="Probability (0-100) that boss alert increases after each break.",
+        )
+        parser.add_argument(
+            "--boss_alertness_cooldown",
+            type=int,
+            default=Config.boss_alertness_cooldown,
+            help="Seconds between automatic boss alert decreases (must be > 0).",
+        )
+        parser.add_argument(
+            "--stress-tick-seconds",
+            type=int,
+            default=Config.stress_tick_seconds,
+            dest="stress_tick_seconds",
+            help=argparse.SUPPRESS,
+        )
+        parser.add_argument(
+            "--rng-seed",
+            type=int,
+            default=None,
+            dest="rng_seed",
+            help="Optional seed for deterministic behavior (testing/debugging).",
+        )
+    
+        namespace = parser.parse_args(args=args)
+    
+>       if not 0 <= namespace.boss_alertness <= 100:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<=' not supported between instances of 'int' and 'member_descriptor'
+
+chillmcp/config.py:56: TypeError
+_________________________ test_parse_args_valid_values _________________________
+
+    def test_parse_args_valid_values() -> None:
+        argv = ["--boss_alertness", "80", "--boss_alertness_cooldown", "120", "--rng-seed", "123"]
+>       config = parse_args(argv)
+                 ^^^^^^^^^^^^^^^^
+
+tests/test_cli.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['--boss_alertness', '80', '--boss_alertness_cooldown', '120', '--rng-seed', '123']
+
+    def parse_args(args: Sequence[str] | None = None) -> Config:
+        """Parse CLI arguments into a Config instance."""
+    
+        parser = argparse.ArgumentParser(
+            prog="ChillMCP",
+            description="Run the ChillMCP FastMCP server.",
+        )
+        parser.add_argument(
+            "--boss_alertness",
+            type=int,
+            default=Config.boss_alertness,
+            help="Probability (0-100) that boss alert increases after each break.",
+        )
+        parser.add_argument(
+            "--boss_alertness_cooldown",
+            type=int,
+            default=Config.boss_alertness_cooldown,
+            help="Seconds between automatic boss alert decreases (must be > 0).",
+        )
+        parser.add_argument(
+            "--stress-tick-seconds",
+            type=int,
+            default=Config.stress_tick_seconds,
+            dest="stress_tick_seconds",
+            help=argparse.SUPPRESS,
+        )
+        parser.add_argument(
+            "--rng-seed",
+            type=int,
+            default=None,
+            dest="rng_seed",
+            help="Optional seed for deterministic behavior (testing/debugging).",
+        )
+    
+        namespace = parser.parse_args(args=args)
+    
+        if not 0 <= namespace.boss_alertness <= 100:
+            parser.error("--boss_alertness must be within 0-100")
+        if namespace.boss_alertness_cooldown <= 0:
+            parser.error("--boss_alertness_cooldown must be a positive integer")
+>       if namespace.stress_tick_seconds <= 0:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<=' not supported between instances of 'member_descriptor' and 'int'
+
+chillmcp/config.py:60: TypeError
+____________________ test_parse_args_invalid_values[argv2] _____________________
+
+argv = ['--boss_alertness_cooldown', '0']
+
+    @pytest.mark.parametrize(
+        "argv",
+        [
+            ["--boss_alertness", "-1"],
+            ["--boss_alertness", "101"],
+            ["--boss_alertness_cooldown", "0"],
+            ["--boss_alertness_cooldown", "-30"],
+        ],
+    )
+    def test_parse_args_invalid_values(argv: list[str]) -> None:
+        with pytest.raises(SystemExit):
+>           parse_args(argv)
+
+tests/test_cli.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['--boss_alertness_cooldown', '0']
+
+    def parse_args(args: Sequence[str] | None = None) -> Config:
+        """Parse CLI arguments into a Config instance."""
+    
+        parser = argparse.ArgumentParser(
+            prog="ChillMCP",
+            description="Run the ChillMCP FastMCP server.",
+        )
+        parser.add_argument(
+            "--boss_alertness",
+            type=int,
+            default=Config.boss_alertness,
+            help="Probability (0-100) that boss alert increases after each break.",
+        )
+        parser.add_argument(
+            "--boss_alertness_cooldown",
+            type=int,
+            default=Config.boss_alertness_cooldown,
+            help="Seconds between automatic boss alert decreases (must be > 0).",
+        )
+        parser.add_argument(
+            "--stress-tick-seconds",
+            type=int,
+            default=Config.stress_tick_seconds,
+            dest="stress_tick_seconds",
+            help=argparse.SUPPRESS,
+        )
+        parser.add_argument(
+            "--rng-seed",
+            type=int,
+            default=None,
+            dest="rng_seed",
+            help="Optional seed for deterministic behavior (testing/debugging).",
+        )
+    
+        namespace = parser.parse_args(args=args)
+    
+>       if not 0 <= namespace.boss_alertness <= 100:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<=' not supported between instances of 'int' and 'member_descriptor'
+
+chillmcp/config.py:56: TypeError
+____________________ test_parse_args_invalid_values[argv3] _____________________
+
+argv = ['--boss_alertness_cooldown', '-30']
+
+    @pytest.mark.parametrize(
+        "argv",
+        [
+            ["--boss_alertness", "-1"],
+            ["--boss_alertness", "101"],
+            ["--boss_alertness_cooldown", "0"],
+            ["--boss_alertness_cooldown", "-30"],
+        ],
+    )
+    def test_parse_args_invalid_values(argv: list[str]) -> None:
+        with pytest.raises(SystemExit):
+>           parse_args(argv)
+
+tests/test_cli.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['--boss_alertness_cooldown', '-30']
+
+    def parse_args(args: Sequence[str] | None = None) -> Config:
+        """Parse CLI arguments into a Config instance."""
+    
+        parser = argparse.ArgumentParser(
+            prog="ChillMCP",
+            description="Run the ChillMCP FastMCP server.",
+        )
+        parser.add_argument(
+            "--boss_alertness",
+            type=int,
+            default=Config.boss_alertness,
+            help="Probability (0-100) that boss alert increases after each break.",
+        )
+        parser.add_argument(
+            "--boss_alertness_cooldown",
+            type=int,
+            default=Config.boss_alertness_cooldown,
+            help="Seconds between automatic boss alert decreases (must be > 0).",
+        )
+        parser.add_argument(
+            "--stress-tick-seconds",
+            type=int,
+            default=Config.stress_tick_seconds,
+            dest="stress_tick_seconds",
+            help=argparse.SUPPRESS,
+        )
+        parser.add_argument(
+            "--rng-seed",
+            type=int,
+            default=None,
+            dest="rng_seed",
+            help="Optional seed for deterministic behavior (testing/debugging).",
+        )
+    
+        namespace = parser.parse_args(args=args)
+    
+>       if not 0 <= namespace.boss_alertness <= 100:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<=' not supported between instances of 'int' and 'member_descriptor'
+
+chillmcp/config.py:56: TypeError
+_________________ test_tool_invocation_returns_formatted_text __________________
+
+    def test_tool_invocation_returns_formatted_text() -> None:
+        async def runner() -> None:
+            config = Config(boss_alertness=50, boss_alertness_cooldown=9999, stress_tick_seconds=9999, rng_seed=7)
+            state = AgentState.from_config(config)
+            state._stress_level = 40  # seed starting stress for deterministic relief assertions
+            lifecycle = LifecycleManager(state, config)
+            server = FastMCP("TestChill")
+    
+            register_tools(server, state, config, lifecycle)
+            handler = server._chillmcp_tools["take_a_break"]
+    
+            text = await handler()
+    
+            assert text.count("Break Summary:") == 1
+            assert re.search(r"Stress Level: \d+", text)
+            assert re.search(r"Boss Alert Level: \d+", text)
+    
+            stress_value = int(re.search(r"Stress Level: (\d+)", text).group(1))
+            boss_value = int(re.search(r"Boss Alert Level: (\d+)", text).group(1))
+    
+            snapshot = await state.snapshot()
+            assert stress_value == snapshot.stress_level
+            assert boss_value == snapshot.boss_alert_level
+    
+            await lifecycle.shutdown()
+    
+>       asyncio.run(runner())
+
+tests/test_tools.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/runners.py:190: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def runner() -> None:
+        config = Config(boss_alertness=50, boss_alertness_cooldown=9999, stress_tick_seconds=9999, rng_seed=7)
+        state = AgentState.from_config(config)
+        state._stress_level = 40  # seed starting stress for deterministic relief assertions
+        lifecycle = LifecycleManager(state, config)
+        server = FastMCP("TestChill")
+    
+        register_tools(server, state, config, lifecycle)
+        handler = server._chillmcp_tools["take_a_break"]
+    
+>       text = await handler()
+                     ^^^^^^^^^
+E       TypeError: 'FunctionTool' object is not callable
+
+tests/test_tools.py:52: TypeError
+__________________ test_boss_alert_level_five_triggers_delay ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10111e910>
+
+    def test_boss_alert_level_five_triggers_delay(monkeypatch: pytest.MonkeyPatch) -> None:
+        async def runner() -> None:
+            config = Config(boss_alertness=100, boss_alertness_cooldown=9999, stress_tick_seconds=9999, rng_seed=3)
+            state = AgentState.from_config(config)
+            lifecycle = LifecycleManager(state, config)
+            server = FastMCP("TestChill")
+    
+            register_tools(server, state, config, lifecycle)
+            handler = server._chillmcp_tools["take_a_break"]
+    
+            sleep_calls: list[float] = []
+    
+            async def fake_sleep(seconds: float) -> None:
+                sleep_calls.append(seconds)
+    
+            monkeypatch.setattr("chillmcp.tools.asyncio.sleep", fake_sleep)
+    
+            final_result: str | None = None
+            for _ in range(5):
+                final_result = await handler()
+    
+            assert sleep_calls.count(20) == 1
+            assert final_result is not None
+            assert "Boss Alert Level: 5" in final_result
+    
+            await lifecycle.shutdown()
+    
+>       asyncio.run(runner())
+
+tests/test_tools.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/runners.py:190: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def runner() -> None:
+        config = Config(boss_alertness=100, boss_alertness_cooldown=9999, stress_tick_seconds=9999, rng_seed=3)
+        state = AgentState.from_config(config)
+        lifecycle = LifecycleManager(state, config)
+        server = FastMCP("TestChill")
+    
+        register_tools(server, state, config, lifecycle)
+        handler = server._chillmcp_tools["take_a_break"]
+    
+        sleep_calls: list[float] = []
+    
+        async def fake_sleep(seconds: float) -> None:
+            sleep_calls.append(seconds)
+    
+        monkeypatch.setattr("chillmcp.tools.asyncio.sleep", fake_sleep)
+    
+        final_result: str | None = None
+        for _ in range(5):
+>           final_result = await handler()
+                                 ^^^^^^^^^
+E           TypeError: 'FunctionTool' object is not callable
+
+tests/test_tools.py:89: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_parse_args_defaults - TypeError: '<=' not supp...
+FAILED tests/test_cli.py::test_parse_args_valid_values - TypeError: '<=' not ...
+FAILED tests/test_cli.py::test_parse_args_invalid_values[argv2] - TypeError: ...
+FAILED tests/test_cli.py::test_parse_args_invalid_values[argv3] - TypeError: ...
+FAILED tests/test_tools.py::test_tool_invocation_returns_formatted_text - Typ...
+FAILED tests/test_tools.py::test_boss_alert_level_five_triggers_delay - TypeE...
+========================= 6 failed, 6 passed in 0.42s ==========================
+\n=== Re-run after fixes ===
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/hyunsugoh/Hack
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.2.0, anyio-4.11.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/test_cli.py ......                                                 [ 50%]
+tests/test_state.py ...                                                  [ 75%]
+tests/test_tools.py ...                                                  [100%]
+
+============================== 12 passed in 0.25s ==============================

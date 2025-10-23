@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: ChillMCP Tool Contract
+  version: 0.1.0
+  description: |
+    Canonical contract for ChillMCP FastMCP tools. Calls occur via the MCP stdio transport;
+    this schema documents expected parameters and response envelope.
+servers:
+  - url: mcp://stdio
+paths:
+  /tool/{toolName}:
+    post:
+      summary: Invoke a ChillMCP break tool
+      description: >
+        FastMCP host issues tool invocations without HTTP. `toolName` enumerates the available
+        actions documented below. All tools share a common response format.
+      parameters:
+        - name: toolName
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - take_a_break
+              - watch_netflix
+              - show_meme
+              - bathroom_break
+              - coffee_mission
+              - urgent_call
+              - deep_thinking
+              - email_organizing
+      requestBody:
+        required: false
+      responses:
+        "200":
+          description: Successful break invocation
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: |
+                  🎬 넷플릭스 몰아보기 중...
+
+                  Break Summary: Netflix binge to unwind
+                  Stress Level: 24
+                  Boss Alert Level: 3
+        "429":
+          description: Boss alert level is 5; response delayed by 20 seconds prior to delivery.
+components:
+  schemas:
+    ToolResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                const: text
+              text:
+                type: string
+                description: Human-readable output containing Break Summary, Stress Level, Boss Alert Level lines.

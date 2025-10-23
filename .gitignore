@@ -127,6 +127,8 @@ dmypy.json
 *.log
 temp/
 tmp/
+logs/
+.uv-cache/
 
 # Node.js
 node_modules/

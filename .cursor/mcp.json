@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "chillmcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "main.py",
+        "--boss_alertness",
+        "60",
+        "--boss_alertness_cooldown",
+        "120"
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  }
+}
